@@ -2,6 +2,7 @@ const express = require("express");
 const { PORT } = require("./config/env");
 const authRoutes = require("./routes/route");
 const app = express();
+const connectDB = require("./config/db.js");
 
 app.use(express.json());
 
@@ -10,6 +11,10 @@ app.get("/", (req, res) => {
     success: true,
     message: "Server is running",
   });
+});
+
+connectDB.authenticate().then(() => {
+  console.log("Database Connected Successfully");
 });
 
 app.use("/api/auth", authRoutes);
