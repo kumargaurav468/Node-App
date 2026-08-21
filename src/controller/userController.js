@@ -1,4 +1,8 @@
-const { signUpUser, loginUser } = require("../service/userService");
+const {
+  signUpUser,
+  loginUser,
+  getUserByEmail,
+} = require("../service/userService");
 
 const signUp = async (req, res) => {
   try {
@@ -37,16 +41,13 @@ const login = async (req, res) => {
 
 const getProfile = async (req, res) => {
   try {
-    console.log("GET PROFILE");
-    console.log("REQ.USER:", req.user);
-    const user = getUserByEmail(req.user.email);
+    const user = await getUserByEmail(req.user.email);
     if (user) {
       return res.status(200).json({ message: "User found", user });
     } else {
       return res.status(401).json({ message: "User not found" });
     }
   } catch (error) {
-    console.error("GET PROFILE ERROR:", error);
     return res.status(500).json({ message: "Internal Server Error" });
   }
 };

@@ -5,6 +5,6 @@ const router = express.Router();
 
 router.post("/signup", signUp);
 router.post("/login", login);
-// router.get("/getProfile", userMiddleware, getProfile);
+router.get("/getProfile", userMiddleware, getProfile);
 
 module.exports = router;

@@ -13,15 +13,24 @@ app.get("/", (req, res) => {
   });
 });
 
-connectDB.authenticate().then(() => {
-  console.log("Database Connected Successfully");
-});
-
 app.use("/api/auth", authRoutes);
 
 app.use((req, res) => {
   res.status(404).send("Route not found");
 });
+
+const startServer = async () => {
+  try {
+    await connectDB.authenticate();
+    console.log("Database Connected Successfully");
+    await connectDB.sync();
+    console.log("Tables Created Successfully");
+  } catch (error) {
+    console.log("Database Connection Error", error);
+  }
+};
+
+startServer();
 
 app.listen(PORT, () => {
   console.log(`Server running on ${PORT}`);

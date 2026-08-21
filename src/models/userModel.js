@@ -1,28 +1,52 @@
-const users = [];
+const { DataTypes } = require("sequelize");
+const connectDB = require("../config/db");
 
-const findUserByEmail = (email) => {
-  try {
-    return users.find((user) => {
-      return user.email === email;
-    });
-  } catch (error) {
-    throw error;
-  }
-};
+// const users = [];
 
-const createUser = ({ name, email, password }) => {
-  try {
-    const user = {
-      id: users.length + 1,
-      name,
-      email,
-      password,
-    };
-    users.push(user);
-    return user;
-  } catch (error) {
-    throw error;
-  }
-};
+// const findUserByEmail = (email) => {
+//   try {
+//     return users.find((user) => {
+//       return user.email === email;
+//     });
+//   } catch (error) {
+//     throw error;
+//   }
+// };
 
-module.exports = { users, findUserByEmail, createUser };
+// const createUser = ({ name, email, password }) => {
+//   try {
+//     const user = {
+//       id: users.length + 1,
+//       name,
+//       email,
+//       password,
+//     };
+//     users.push(user);
+//     return user;
+//   } catch (error) {
+//     throw error;
+//   }
+// };
+
+const User = connectDB.define("User", {
+  id: {
+    type: DataTypes.INTEGER,
+    autoIncrement: true,
+    primaryKey: true,
+  },
+  name: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  email: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    unique: true,
+  },
+  password: {
+    type: DataTypes.STRING,
+    timeStamps: true,
+  },
+});
+
+module.exports = User;
