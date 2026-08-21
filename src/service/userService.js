@@ -96,4 +96,29 @@ const getUserByEmail = async (email) => {
   });
 };
 
-module.exports = { signUpUser, loginUser, getUserByEmail };
+const updateUser = async ({ id, name, email, password }) => {
+  console.log("User is being updated:", id);
+
+  const user = await User.findByPk(id);
+  if (!user) {
+    throw new Error("User not found");
+  }
+  if (email && email !== user.email) {
+    const existingUser = await User.findOne({ where: { email } });
+    if (existingUser) {
+      throw new Error("User already exists");
+    }
+  }
+
+  if (name) user.name = name;
+  if (email) user.email = email;
+  if (password) user.password = await bcrypt.hash(password, 12);
+
+  await user.save();
+  const updatedUser = { id: user.id, name: user.name, email: user.email };
+  console.log("Got User:", user);
+
+  return updatedUser;
+};
+
+module.exports = { signUpUser, loginUser, getUserByEmail, updateUser };

@@ -2,6 +2,7 @@ const {
   signUpUser,
   loginUser,
   getUserByEmail,
+  updateUser,
 } = require("../service/userService");
 
 const signUp = async (req, res) => {
@@ -51,4 +52,39 @@ const getProfile = async (req, res) => {
     return res.status(500).json({ message: "Internal Server Error" });
   }
 };
-module.exports = { signUp, login, getProfile };
+
+const updateUserDetails = async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({ message: "All fields are required" });
+    }
+
+    console.log("Starting updating user", name, email, password);
+
+    const user = await updateUser({ id: req.user.id, name, email, password });
+    console.log("Updated User from controller", user);
+
+    return res.status(200).json({ message: "Updated User", user });
+  } catch {
+    (error) => {
+      console.log("Error in updating user", error);
+
+      if (error.message === "User not found") {
+        return res.status(404).json({
+          message: "User not found",
+        });
+      }
+
+      if (error.message === "User already exists") {
+        return res.status(409).json({
+          message: "User already exists",
+        });
+      }
+
+      return res.status(500).json({ message: "Internal Server Error" });
+    };
+  }
+};
+module.exports = { signUp, login, getProfile, updateUserDetails };
