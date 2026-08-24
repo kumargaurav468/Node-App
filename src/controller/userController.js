@@ -2,6 +2,7 @@ const {
   signUpUser,
   loginUser,
   getUserByEmail,
+  getUserById,
   updateUser,
 } = require("../service/userService");
 
@@ -53,6 +54,27 @@ const getProfile = async (req, res) => {
   }
 };
 
+const getProfileById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const user = await getUserById(id);
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+    return res.status(200).json({
+      message: "User found",
+      user,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
+  }
+};
+
 const updateUserDetails = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -67,24 +89,29 @@ const updateUserDetails = async (req, res) => {
     console.log("Updated User from controller", user);
 
     return res.status(200).json({ message: "Updated User", user });
-  } catch {
-    (error) => {
-      console.log("Error in updating user", error);
+  } catch (error) {
+    console.log("Error in updating user", error);
 
-      if (error.message === "User not found") {
-        return res.status(404).json({
-          message: "User not found",
-        });
-      }
+    if (error.message === "User not found") {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
 
-      if (error.message === "User already exists") {
-        return res.status(409).json({
-          message: "User already exists",
-        });
-      }
+    if (error.message === "User already exists") {
+      return res.status(409).json({
+        message: "User already exists",
+      });
+    }
 
-      return res.status(500).json({ message: "Internal Server Error" });
-    };
+    return res.status(500).json({ message: "Internal Server Error" });
   }
 };
-module.exports = { signUp, login, getProfile, updateUserDetails };
+
+module.exports = {
+  signUp,
+  login,
+  getProfile,
+  getProfileById,
+  updateUserDetails,
+};

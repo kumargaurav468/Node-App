@@ -69,7 +69,7 @@ const signUpUser = async ({ name, email, password }) => {
   };
 };
 
-const loginUser = async ({ name, email, password }) => {
+const loginUser = async ({ email, password }) => {
   const user = await User.findOne({ where: { email } });
   if (!user) {
     throw new Error("Invalid Credentials");
@@ -94,6 +94,10 @@ const getUserByEmail = async (email) => {
     where: { email },
     attributes: { exclude: ["password"] },
   });
+};
+
+const getUserById = async (id) => {
+  return await User.findByPk(id, { attributes: { exclude: ["password"] } });
 };
 
 const updateUser = async ({ id, name, email, password }) => {
@@ -121,4 +125,10 @@ const updateUser = async ({ id, name, email, password }) => {
   return updatedUser;
 };
 
-module.exports = { signUpUser, loginUser, getUserByEmail, updateUser };
+module.exports = {
+  signUpUser,
+  loginUser,
+  getUserByEmail,
+  getUserById,
+  updateUser,
+};
