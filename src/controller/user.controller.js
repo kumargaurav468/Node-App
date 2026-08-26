@@ -4,7 +4,7 @@ const {
   getUserByEmail,
   getUserById,
   updateUser,
-} = require("../service/userService");
+} = require("../service/user.service");
 
 const signUp = async (req, res) => {
   try {

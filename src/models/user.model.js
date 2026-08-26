@@ -45,7 +45,7 @@ const User = connectDB.define("User", {
   },
   password: {
     type: DataTypes.STRING,
-    timeStamps: true,
+    allowNull: false,
   },
 });
 

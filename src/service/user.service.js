@@ -1,6 +1,6 @@
 const bcrypt = require("bcrypt");
 const { generateToken } = require("../utils/jwt.js");
-const User = require("../models/userModel");
+const { User } = require("../models/index.js");
 
 // const signUpUser = async ({ name, email, password }) => {
 //   try {
